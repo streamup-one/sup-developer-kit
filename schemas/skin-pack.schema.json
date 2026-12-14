@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/skin-pack.schema.json",
+  "title": "Skin pack",
+  "description": "Player skins for Apple TV and Android TV: each picks one of the player's layouts and sets its accent, title type and shade.",
+  "type": "object",
+  "required": [
+    "format",
+    "name",
+    "skins"
+  ],
+  "properties": {
+    "format": {
+      "const": "sup.skins"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Keep it stable: each skin's id comes from it and the skin's key, so adding the pack again changes its skins in place."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Shown beside each of the pack's skins."
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "skins": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "layout"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,40}$",
+            "description": "Names the skin for good."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Without one, the pack's name."
+          },
+          "layout": {
+            "enum": [
+              "filmstrip",
+              "headliner",
+              "matinee"
+            ]
+          },
+          "accent": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "The progress bar, the playhead and anything switched on. It has to read on black (a contrast of 4.5 to 1); without one, the viewer's accent."
+          },
+          "titleFont": {
+            "enum": [
+              "system",
+              "serif",
+              "rounded",
+              "condensed"
+            ],
+            "default": "system"
+          },
+          "shade": {
+            "enum": [
+              "light",
+              "standard",
+              "deep"
+            ],
+            "default": "standard"
+          }
+        }
+      }
+    }
+  }
+}

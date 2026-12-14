@@ -1,0 +1,32 @@
+{
+  "format": "sup.skins",
+  "version": 1,
+  "id": "community.sup-sample.marquee",
+  "name": "Marquee (sample)",
+  "author": "The sUP authors",
+  "homepage": "https://github.com/streamup-one/sup-developer-kit/tree/main/samples/skin-pack",
+  "skins": [
+    {
+      "key": "cinema",
+      "name": "Marquee Cinema",
+      "layout": "matinee",
+      "accent": "#F2B33D",
+      "titleFont": "serif",
+      "shade": "deep"
+    },
+    {
+      "key": "headliner",
+      "name": "Marquee Headliner",
+      "layout": "headliner",
+      "accent": "#FF5A5F",
+      "titleFont": "condensed"
+    },
+    {
+      "key": "filmstrip",
+      "name": "Marquee Filmstrip",
+      "layout": "filmstrip",
+      "accent": "#9AD0F5",
+      "shade": "light"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ const usage = `sup-check: checks things made for sUP the way sUP reads them.
   sup-check badges <file|link>    a badge pack
   sup-check icons <file|link>     a rating icon pack
   sup-check posters <file|link>   a poster pack
+  sup-check skins <file|link>     a skin pack
   sup-check submission <file|link> an add-on repository submission
   sup-check playlist <file|link>  a live TV playlist (.m3u)
   sup-check guide <file|link>     a live TV guide (XMLTV .xml)
@@ -65,15 +66,17 @@ const exitCode = { works: 0, no: 1, unsure: 2 };
 let report;
 let level;
 try {
-  if (["badges", "icons", "posters", "submission", "playlist", "guide"].includes(first)) {
+  if (["badges", "icons", "posters", "skins", "submission", "playlist", "guide"].includes(first)) {
     if (!second) throw new Error(`Give the ${first} file or link: sup-check ${first} <file|link>`);
     const { checkBadgePack, checkIconPack } = await import("../src/packs.mjs");
     const { checkSubmission } = await import("../src/submission.mjs");
     const { checkPlaylist, checkGuide } = await import("../src/livetv.mjs");
     const { checkPosterPack } = await import("../src/posters.mjs");
+    const { checkSkinPack } = await import("../src/skins.mjs");
     const { text, link } = await source(second);
     report = first === "badges" ? checkBadgePack(text, link) : first === "icons" ? checkIconPack(text, link)
       : first === "posters" ? checkPosterPack(text, link)
+      : first === "skins" ? checkSkinPack(text, link)
       : first === "playlist" ? checkPlaylist(text) : first === "guide" ? checkGuide(text)
       : await checkSubmission(text, link, args.includes("--offline") ? { fetch: null } : {});
     level = report.errors.length ? "no" : "works";
