@@ -1,0 +1,11 @@
+{
+  "id": "community.sup-sample.open-movies",
+  "manifestURL": "https://example.github.io/open-movies/manifest.json",
+  "name": "Open Movies (sample)",
+  "description": "Blender Foundation's open movies, free to watch and share.",
+  "author": "The sUP authors",
+  "tags": ["movies", "open"],
+  "setup": null,
+  "iconURL": null,
+  "sourceURL": "https://github.com/example/open-movies"
+}

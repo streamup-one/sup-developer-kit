@@ -1,0 +1,32 @@
+{
+  "id": "community.sup-sample.open-movies",
+  "version": "1.0.0",
+  "name": "Open Movies (sample)",
+  "description": "Blender Foundation's open movies, free to watch and share. A sample add-on from the sUP Developer Kit.",
+  "types": [
+    "movie"
+  ],
+  "resources": [
+    "catalog",
+    {
+      "name": "stream",
+      "types": [
+        "movie"
+      ],
+      "idPrefixes": [
+        "tt"
+      ]
+    }
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "open-movies",
+      "name": "Open Movies"
+    }
+  ],
+  "behaviorHints": {
+    "configurable": false,
+    "configurationRequired": false
+  }
+}

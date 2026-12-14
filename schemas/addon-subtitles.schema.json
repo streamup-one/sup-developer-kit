@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/addon-subtitles.schema.json",
+  "title": "Subtitles answer",
+  "description": "The answer to /subtitles/{type}/{id}.json.",
+  "type": "object",
+  "required": [
+    "subtitles"
+  ],
+  "properties": {
+    "subtitles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://",
+            "description": "https works everywhere; Android TV reads only https."
+          },
+          "lang": {
+            "type": "string",
+            "description": "A language code such as eng or en."
+          },
+          "lang_code": {
+            "type": "string",
+            "description": "Read when lang is missing."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/addon-manifest.schema.json",
+  "title": "Add-on manifest",
+  "description": "An add-on's manifest.json, as sUP reads it.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "name",
+    "types",
+    "resources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reverse-domain id, unique to your add-on."
+    },
+    "version": {
+      "type": "string",
+      "description": "Must be a string, such as \"1.0.0\"."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "Shown beside your add-on; https."
+    },
+    "background": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "catalog",
+              "meta",
+              "stream",
+              "subtitles",
+              "addon_catalog"
+            ]
+          },
+          {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "idPrefixes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "For playback sUP asks with IMDb ids (tt…) or, when only tmdb prefixes are listed, tmdb: ids."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "idPrefixes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "catalogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "movie, series, or a live type: tv, sport, sports or events."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "extra": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "sUP sends genre, skip, search and date. A catalog that requires any other extra can't be opened."
+                },
+                "isRequired": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "For genre: the choices. A required genre needs at least one; sUP opens the first."
+                },
+                "optionsLimit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "extraSupported": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Older spelling of extra names."
+          },
+          "extraRequired": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Older spelling of required extra names."
+          }
+        }
+      },
+      "maxItems": 250
+    },
+    "behaviorHints": {
+      "type": "object",
+      "properties": {
+        "configurable": {
+          "type": "boolean"
+        },
+        "configurationRequired": {
+          "type": "boolean",
+          "description": "The add-on does nothing until set up (its /configure page)."
+        },
+        "adult": {
+          "type": "boolean"
+        },
+        "epgProvider": {
+          "type": "boolean",
+          "description": "Live catalogs that declare a date extra serve a programme guide."
+        }
+      }
+    }
+  }
+}

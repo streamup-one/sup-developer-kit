@@ -1,0 +1,18 @@
+{
+  "name": "sup-addon-repository-bot",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Discord-backed, validated add-on repository for sUP",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "check": "node --check src/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "discord.js": "^14.21.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/extension-repository.schema.json",
+  "title": "Extension repository",
+  "description": "A repository of JavaScript sources (the Nuvio repository format). sUP runs them on its servers, never on the device.",
+  "type": "object",
+  "required": [
+    "scrapers"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "scrapers": {
+      "type": "array",
+      "maxItems": 250,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "filename"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 140,
+            "description": "Keep it stable: a new id is a new source."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "\\.js$",
+            "description": "The script, relative to this file or an https link."
+          },
+          "supportedTypes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "movie",
+                "movies",
+                "film",
+                "series",
+                "tv",
+                "show",
+                "shows",
+                "anime"
+              ]
+            }
+          },
+          "disabledPlatforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

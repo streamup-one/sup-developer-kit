@@ -1,0 +1,45 @@
+{
+  "streams": [
+    {
+      "name": "Open Movies",
+      "title": "Tears of Steel · 720p MOV\nCC BY 3.0, Blender Foundation",
+      "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+      "behaviorHints": {
+        "bingeGroup": "sup-sample-open-movies",
+        "filename": "tears_of_steel_720p.mov"
+      },
+      "subtitles": [
+        {
+          "id": "tos-en",
+          "lang": "eng",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt"
+        },
+        {
+          "id": "tos-es",
+          "lang": "spa",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-es.srt"
+        },
+        {
+          "id": "tos-fr-orig",
+          "lang": "fre",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-fr-orig.srt"
+        },
+        {
+          "id": "tos-de",
+          "lang": "ger",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-de.srt"
+        },
+        {
+          "id": "tos-it",
+          "lang": "ita",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-it.srt"
+        },
+        {
+          "id": "tos-nl",
+          "lang": "dut",
+          "url": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-nl.srt"
+        }
+      ]
+    }
+  ]
+}

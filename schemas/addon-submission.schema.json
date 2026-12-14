@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/addon-submission.schema.json",
+  "title": "Add-on submission",
+  "description": "What a developer posts to an add-on repository (see addon-repository-bot). A bare manifest link works too.",
+  "type": "object",
+  "required": [
+    "manifestURL"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "manifestURL": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://.+/manifest\\.json$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 40
+      }
+    },
+    "iconURL": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sourceURL": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "setup": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "default": true
+            },
+            "kind": {
+              "enum": [
+                "configuration",
+                "debrid"
+              ]
+            },
+            "usesStreamUpDebrid": {
+              "type": "boolean",
+              "description": "The setup page takes the viewer's own debrid key, which sUP can fill in."
+            },
+            "configurationURL": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

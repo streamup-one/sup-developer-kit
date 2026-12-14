@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/addon-catalog.schema.json",
+  "title": "Catalog answer",
+  "description": "The answer to /catalog/{type}/{id}.json (or …/{extras}.json).",
+  "type": "object",
+  "properties": {
+    "metas": {
+      "type": "array",
+      "maxItems": 250,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "An IMDb id (tt…) lets sUP match the title everywhere."
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "poster": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "background": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "logo": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "description": {
+            "type": "string"
+          },
+          "releaseInfo": {
+            "type": "string"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "metasDetailed": {
+      "type": "array",
+      "description": "Guide pages of live catalogs: channels with their programmes in videos.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "poster": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "logo": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "startTime",
+                "endTime"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "overview": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "startTime": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "endTime": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Later than startTime."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

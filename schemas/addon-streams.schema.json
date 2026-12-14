@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/addon-streams.schema.json",
+  "title": "Stream answer",
+  "description": "The answer to /stream/{type}/{id}.json. sUP plays https links to files and HLS; see docs/addons.md for what it leaves out.",
+  "type": "object",
+  "required": [
+    "streams"
+  ],
+  "properties": {
+    "streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "description": "A direct https link: no port, no IP address, no user:password."
+          },
+          "name": {
+            "type": "string",
+            "description": "Shown first. Don't start it with 🚫 ℹ ⚠ ❌ 🔄 ⛔ 🛑 📊: sUP reads those as notices, not files."
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "behaviorHints": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string",
+                "maxLength": 600
+              },
+              "videoSize": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "bingeGroup": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "Keeps the next episode on the same source."
+              },
+              "videoHash": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{16}$"
+              },
+              "notWebReady": {
+                "type": "boolean"
+              },
+              "proxyHeaders": {
+                "type": "object",
+                "properties": {
+                  "request": {
+                    "$ref": "#/$defs/headers"
+                  }
+                }
+              }
+            }
+          },
+          "headers": {
+            "$ref": "#/$defs/headers"
+          },
+          "subtitles": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/$defs/subtitle"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "headers": {
+      "type": "object",
+      "description": "Only these headers are allowed; any other drops the link.",
+      "propertyNames": {
+        "enum": [
+          "referer",
+          "origin",
+          "user-agent",
+          "accept",
+          "accept-language",
+          "sec-fetch-dest",
+          "sec-fetch-mode",
+          "sec-fetch-site",
+          "dnt",
+          "Referer",
+          "Origin",
+          "User-Agent",
+          "Accept",
+          "Accept-Language",
+          "Sec-Fetch-Dest",
+          "Sec-Fetch-Mode",
+          "Sec-Fetch-Site",
+          "DNT"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      }
+    },
+    "subtitle": {
+      "type": "object",
+      "required": [
+        "url",
+        "lang"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "lang": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    }
+  }
+}

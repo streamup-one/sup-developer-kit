@@ -1,0 +1,43 @@
+# sUP Developer Kit
+
+Everything you need to make things for [sUP](https://streamup.one), the media
+hub for Apple TV, Android TV, iPhone and iPad: the formats sUP reads, a checker
+that reads them the same way, and working samples.
+
+| | |
+|---|---|
+| [**docs/**](docs) | How sUP reads [add-ons](docs/addons.md), [extensions](docs/extensions.md), [badge packs](docs/badge-packs.md), [rating icon packs](docs/rating-icon-packs.md) and [live TV playlists and guides](docs/live-tv.md). |
+| [**schemas/**](schemas) | JSON Schemas for each file format, for your editor or your tests. |
+| [**checker/**](checker) | `sup-check`, which tells you whether something works with sUP and why not. A command line and a web page. |
+| [**samples/**](samples) | A working [add-on](samples/addon), [extension](samples/extension) and [badge pack](samples/badge-pack). |
+| [**addon-repository-bot/**](addon-repository-bot) | A Discord bot that turns posts in your server into an add-on repository. |
+
+## Try it
+
+You need [Node.js](https://nodejs.org) 22 or later. Nothing to install.
+
+```bash
+node checker/bin/sup-check.mjs https://your-addon.example.com/manifest.json
+node checker/bin/sup-check.mjs badges samples/badge-pack/badges.json
+```
+
+Or serve the sample add-on and look at its answers:
+
+```bash
+cd samples/addon && npm start
+```
+
+## License
+
+The kit is MIT licensed: see [LICENSE](LICENSE). Use it in your own projects,
+free or paid.
+
+The name **sUP**, the gold S logo and the mascot are not part of that license.
+Saying your add-on or pack "works with sUP" is fine; see
+[TRADEMARKS.md](TRADEMARKS.md) for the rest.
+
+## Contributing
+
+Fixes and new checks are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a security problem? Please don't open an issue: see
+[SECURITY.md](SECURITY.md).

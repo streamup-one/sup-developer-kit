@@ -1,0 +1,99 @@
+{
+  "name": "Outline (sample)",
+  "groups": [
+    {
+      "id": "resolution",
+      "name": "Resolution"
+    },
+    {
+      "id": "video-tech",
+      "name": "Picture"
+    },
+    {
+      "id": "video-codec",
+      "name": "Video Codec"
+    },
+    {
+      "id": "audio-channels",
+      "name": "Channels"
+    },
+    {
+      "id": "source",
+      "name": "Release"
+    }
+  ],
+  "filters": [
+    {
+      "id": "4k",
+      "groupId": "resolution",
+      "name": "4K",
+      "pattern": "(?i)\\b(2160p|4k|uhd)\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/4k.png",
+      "isEnabled": true
+    },
+    {
+      "id": "1080p",
+      "groupId": "resolution",
+      "name": "1080p",
+      "pattern": "(?i)\\b1080[pi]\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/1080p.png",
+      "isEnabled": true
+    },
+    {
+      "id": "720p",
+      "groupId": "resolution",
+      "name": "720p",
+      "pattern": "(?i)\\b720p\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/720p.png",
+      "isEnabled": true
+    },
+    {
+      "id": "hdr",
+      "groupId": "video-tech",
+      "name": "HDR",
+      "pattern": "(?i)\\bhdr(10)?\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/hdr.png",
+      "isEnabled": true
+    },
+    {
+      "id": "hevc",
+      "groupId": "video-codec",
+      "name": "HEVC",
+      "pattern": "(?i)\\b(hevc|[hx]\\.?265)\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/hevc.png",
+      "isEnabled": true
+    },
+    {
+      "id": "av1",
+      "groupId": "video-codec",
+      "name": "AV1",
+      "pattern": "(?i)\\bav1\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/av1.png",
+      "isEnabled": true
+    },
+    {
+      "id": "5-1",
+      "groupId": "audio-channels",
+      "name": "5.1",
+      "pattern": "(?i)((?<!\\d)5\\.1(?!\\d)|\\b6ch\\b)",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/5-1.png",
+      "isEnabled": true
+    },
+    {
+      "id": "remux",
+      "groupId": "source",
+      "name": "Remux",
+      "pattern": "(?i)\\bremux\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/remux.png",
+      "isEnabled": true
+    },
+    {
+      "id": "web",
+      "groupId": "source",
+      "name": "Web",
+      "pattern": "(?i)\\bweb[\\s._-]?(dl|rip)?\\b",
+      "imageURL": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/badge-pack/art/web.png",
+      "isEnabled": true
+    }
+  ]
+}

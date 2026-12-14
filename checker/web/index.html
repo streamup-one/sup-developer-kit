@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sUP Check</title>
+<meta name="description" content="Check an add-on, badge pack, rating icon pack or live TV playlist the way sUP reads it.">
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #0d0d0f; --surface: #17171b; --line: #2a2a30; --text: #f2f0ea; --muted: #a29f97;
+    --gold: #f2b631; --works: #5fd38d; --unsure: #f2b631; --no: #ff6b5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h1 b { color: var(--gold); }
+  .lede { color: var(--muted); margin: 0 0 28px; }
+  form { display: grid; gap: 12px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kinds label { cursor: pointer; }
+  .kinds input { position: absolute; opacity: 0; pointer-events: none; }
+  .kinds span { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 14px; }
+  .kinds input:checked + span { border-color: var(--gold); color: var(--ground); background: var(--gold); font-weight: 600; }
+  .kinds input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .entry { display: flex; gap: 8px; }
+  input[type=url], textarea { flex: 1; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; }
+  textarea { min-height: 120px; font: 13px/1.45 ui-monospace, "SF Mono", Menlo, monospace; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  button { background: var(--gold); color: #141414; border: 0; border-radius: 12px; padding: 0 22px; font: 600 16px/1 inherit; min-height: 48px; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  details summary { color: var(--muted); cursor: pointer; font-size: 14px; }
+  #result { margin-top: 32px; }
+  .verdict { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 650; margin: 0 0 4px; }
+  .mark { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 16px; color: #141414; flex: none; transform: translateY(4px); }
+  .works .mark { background: var(--works); } .unsure .mark { background: var(--unsure); } .no .mark { background: var(--no); }
+  .link { color: var(--muted); font-size: 14px; word-break: break-all; margin: 0 0 16px; }
+  .part { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+  .part h3 { margin: 0 0 4px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+  .part h3 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .part.works .dot { background: var(--works); } .part.unsure .dot { background: var(--unsure); } .part.no .dot { background: var(--no); }
+  .part p { margin: 0; color: var(--muted); }
+  code { font: 0.92em ui-monospace, "SF Mono", Menlo, monospace; background: #24242a; border-radius: 5px; padding: 1px 5px; }
+  ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .problems li { color: var(--text); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <h1><b>s</b>UP Check</h1>
+  <p class="lede">See an add-on, pack or playlist the way sUP reads it, before you share it.</p>
+
+  <form id="check">
+    <div class="kinds" role="radiogroup" aria-label="What to check">
+      <label><input type="radio" name="kind" value="addon" checked><span>Add-on</span></label>
+      <label><input type="radio" name="kind" value="badges"><span>Badge pack</span></label>
+      <label><input type="radio" name="kind" value="icons"><span>Rating icons</span></label>
+      <label><input type="radio" name="kind" value="submission"><span>Submission</span></label>
+      <label><input type="radio" name="kind" value="playlist"><span>Playlist</span></label>
+      <label><input type="radio" name="kind" value="guide"><span>Guide</span></label>
+    </div>
+    <div class="entry">
+      <input type="url" id="link" placeholder="https://…/manifest.json" aria-label="Link" autocomplete="off" spellcheck="false">
+      <button id="go" type="submit">Check</button>
+    </div>
+    <details id="paste" hidden>
+      <summary>Paste the file instead</summary>
+      <textarea id="text" aria-label="File contents" spellcheck="false"></textarea>
+    </details>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <footer>
+    Part of the <a href="../../">sUP Developer Kit</a>. This page reads files from your browser,
+    and some sites only answer apps, so a link it can't read may still work in sUP. The command line
+    in the kit (<code>node checker/bin/sup-check.mjs</code>) checks the same things without that limit.
+  </footer>
+</main>
+<script type="module">
+import { checkAddon, overall, checkBadgePack, checkIconPack, checkSubmission, checkPlaylist, checkGuide } from "../src/index.mjs";
+
+const placeholders = {
+  addon: "https://…/manifest.json", badges: "https://…/badges.json", icons: "https://…/icons.json",
+  submission: "https://…/streamup-addon.json", playlist: "https://…/playlist.m3u", guide: "https://…/guide.xml",
+};
+const words = { works: "Works with sUP", unsure: "Not sure yet", no: "Not compatible" };
+const marks = { works: "✓", unsure: "?", no: "✕" };
+const form = document.getElementById("check");
+const link = document.getElementById("link");
+const text = document.getElementById("text");
+const result = document.getElementById("result");
+const kind = () => form.elements.kind.value;
+
+form.addEventListener("change", () => {
+  link.placeholder = placeholders[kind()];
+  document.getElementById("paste").hidden = kind() === "addon";
+});
+
+const element = (tag, attributes = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), attributes);
+  node.append(...children.filter(child => child != null));
+  return node;
+};
+// Text with `code` spans, as the checker writes it.
+const rich = text => String(text).split("`").map((part, index) => index % 2 ? element("code", {}, part) : part);
+const list = (items, className) => items?.length ? element("ul", { className }, ...items.map(item => element("li", {}, ...rich(item)))) : null;
+
+function show(report, level) {
+  result.replaceChildren(...[
+    element("div", { className: level },
+      element("p", { className: "verdict" }, element("span", { className: "mark", ariaHidden: "true" }, marks[level]),
+        `${words[level]}${report.name ? `: ${report.name}` : ""}`)),
+    report.link ? element("p", { className: "link" }, report.link) : null,
+    list(report.errors, "problems"),
+    ...(report.parts ?? []).map(part => element("div", { className: `part ${part.verdict}` },
+      element("h3", {}, element("span", { className: "dot" }), `${part.part ? `${part.part[0].toUpperCase()}${part.part.slice(1)}: ` : ""}${part.headline}`),
+      element("p", {}, ...rich(part.detail)),
+      list(part.notes))),
+    report.warnings?.length ? element("div", { className: "part unsure" },
+      element("h3", {}, element("span", { className: "dot" }), "Worth fixing"), list(report.warnings)) : null,
+  ].filter(Boolean));
+}
+
+async function read(address) {
+  const response = await fetch(address, { signal: AbortSignal.timeout(12_000) });
+  if (!response.ok) throw new Error(`${address} answered ${response.status}.`);
+  return response.text();
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const go = document.getElementById("go");
+  go.disabled = true;
+  go.textContent = "Checking…";
+  result.replaceChildren();
+  let report;
+  let level;
+  try {
+    const address = link.value.trim();
+    if (kind() === "addon") {
+      if (!address) throw new Error("Paste the add-on's link.");
+      report = await checkAddon(address);
+      level = overall(report);
+    } else {
+      const source = text.value.trim() || (address ? await read(address) : "");
+      if (!source) throw new Error("Paste a link or the file itself.");
+      const from = text.value.trim() ? null : address;
+      report = kind() === "badges" ? checkBadgePack(source, from) : kind() === "icons" ? checkIconPack(source, from)
+        : kind() === "playlist" ? checkPlaylist(source) : kind() === "guide" ? checkGuide(source)
+        : await checkSubmission(source, from);
+      level = report.errors.length ? "no" : "works";
+    }
+  } catch (error) {
+    report = { errors: [error.message === "Failed to fetch" ? "Your browser couldn't read that link (the site may not allow other pages to read it). Try the command line." : error.message] };
+    level = "no";
+  }
+  show(report, level);
+  go.disabled = false;
+  go.textContent = "Check";
+});
+</script>
+</body>
+</html>

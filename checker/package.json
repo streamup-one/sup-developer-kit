@@ -1,0 +1,19 @@
+{
+  "name": "sup-check",
+  "version": "1.0.0",
+  "description": "Checks add-ons, extensions, badge packs, icon packs, playlists and guides the way sUP reads them.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sup-check": "bin/sup-check.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "streams": [
+    {
+      "name": "Open Movies",
+      "title": "Elephants Dream · 720p MOV\nCC BY 2.5, Blender Foundation",
+      "url": "https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov",
+      "behaviorHints": {
+        "bingeGroup": "sup-sample-open-movies",
+        "filename": "elephantsdream-720-h264-st-aac.mov"
+      }
+    }
+  ]
+}
