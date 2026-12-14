@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/schemas/poster-pack.schema.json",
+  "title": "Poster pack",
+  "description": "Posters (how sUP dresses its poster cards), added from a link. Each joins the viewer's saved posters.",
+  "type": "object",
+  "required": [
+    "format",
+    "name",
+    "posters"
+  ],
+  "properties": {
+    "format": {
+      "const": "sup.posters"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Keep it stable: each poster's id comes from it and the poster's key, so adding the pack again changes its posters in place."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Shown beside each of the pack's posters."
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "posters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "look"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,40}$",
+            "description": "Names the poster for good."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Without one, the pack's name."
+          },
+          "look": {
+            "enum": [
+              "portrait",
+              "editorial",
+              "square",
+              "appleWide",
+              "appleWideTrailer"
+            ]
+          },
+          "style": {
+            "enum": [
+              "pills",
+              "infoBar",
+              "edge"
+            ],
+            "default": "pills",
+            "description": "Edge needs a tall card: appleWide draws an Info Bar."
+          },
+          "title": {
+            "enum": [
+              "logo",
+              "text",
+              "hidden"
+            ],
+            "default": "logo"
+          },
+          "artwork": {
+            "enum": [
+              "original",
+              "clean"
+            ],
+            "default": "original"
+          },
+          "titlePlacement": {
+            "enum": [
+              "onPoster",
+              "underPoster"
+            ],
+            "description": "A text title's place. Leave it out to follow each device."
+          },
+          "fields": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "rating",
+                "genre",
+                "releaseDate",
+                "language"
+              ]
+            },
+            "default": [
+              "rating"
+            ]
+          },
+          "ratings": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "default": [
+              "tmdb"
+            ],
+            "items": {
+              "enum": [
+                "tmdb",
+                "imdb",
+                "tomatoes",
+                "tomatoesaudience",
+                "metacritic",
+                "metacriticuser",
+                "trakt",
+                "letterboxd",
+                "rogerebert",
+                "myanimelist",
+                "average"
+              ]
+            },
+            "description": "In order. A caption shows the first, an Info Bar all. Sites past TMDB need the viewer's MDBList connection; TMDB stands in until then."
+          },
+          "showsWatchStatus": {
+            "type": "boolean",
+            "default": true
+          },
+          "showsBadge": {
+            "type": "boolean",
+            "description": "The award and trending badge. Default: on for appleWideTrailer, off for the others."
+          },
+          "showsStatus": {
+            "type": "boolean",
+            "description": "New episodes and release dates. Default: on for appleWideTrailer, off for the others."
+          },
+          "frame": {
+            "enum": [
+              "none",
+              "hairline",
+              "accent",
+              "gold"
+            ],
+            "default": "none"
+          },
+          "logoSize": {
+            "enum": [
+              "small",
+              "standard",
+              "large"
+            ],
+            "default": "standard"
+          },
+          "titleFont": {
+            "enum": [
+              "system",
+              "serif",
+              "rounded",
+              "condensed"
+            ],
+            "default": "system"
+          },
+          "dimsWatched": {
+            "type": "boolean",
+            "default": false
+          },
+          "colorsRatings": {
+            "type": "boolean",
+            "default": false
+          },
+          "ratingTint": {
+            "enum": [
+              "score",
+              "artwork"
+            ],
+            "default": "score"
+          },
+          "ratingMark": {
+            "enum": [
+              "logo",
+              "star"
+            ],
+            "default": "logo"
+          },
+          "badgeStyle": {
+            "enum": [
+              "ribbon",
+              "tab"
+            ],
+            "default": "ribbon"
+          },
+          "shade": {
+            "enum": [
+              "black",
+              "artwork"
+            ],
+            "default": "black"
+          },
+          "alignment": {
+            "enum": [
+              "standard",
+              "centered"
+            ],
+            "default": "standard"
+          }
+        }
+      }
+    },
+    "looks": {
+      "type": "object",
+      "description": "The poster (by key) each look uses once the pack is added. Without it, every look the pack has posters for uses its first.",
+      "propertyNames": {
+        "enum": [
+          "portrait",
+          "editorial",
+          "square",
+          "appleWide",
+          "appleWideTrailer"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

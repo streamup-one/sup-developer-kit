@@ -5,5 +5,6 @@ export { checkAddon, overall, manifestParts, manifestWarnings, isBrowsable } fro
 export { playableRows, streamVerdict, isNoticeRow, checkTitles } from "./streams.mjs";
 export { httpsURL, linkProblem, manifestURL } from "./links.mjs";
 export { checkBadgePack, checkIconPack, iconCode, imageLink, inlineImage, testablePattern, sampleNames } from "./packs.mjs";
+export { checkPosterPack, posterLooks, posterValues, posterFields, posterRatings } from "./posters.mjs";
 export { checkSubmission, isManifest } from "./submission.mjs";
 export { checkPlaylist, checkGuide, xmltvTime } from "./livetv.mjs";

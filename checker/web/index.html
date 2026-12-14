@@ -58,6 +58,7 @@
       <label><input type="radio" name="kind" value="addon" checked><span>Add-on</span></label>
       <label><input type="radio" name="kind" value="badges"><span>Badge pack</span></label>
       <label><input type="radio" name="kind" value="icons"><span>Rating icons</span></label>
+      <label><input type="radio" name="kind" value="posters"><span>Poster pack</span></label>
       <label><input type="radio" name="kind" value="submission"><span>Submission</span></label>
       <label><input type="radio" name="kind" value="playlist"><span>Playlist</span></label>
       <label><input type="radio" name="kind" value="guide"><span>Guide</span></label>
@@ -81,10 +82,10 @@
   </footer>
 </main>
 <script type="module">
-import { checkAddon, overall, checkBadgePack, checkIconPack, checkSubmission, checkPlaylist, checkGuide } from "../src/index.mjs";
+import { checkAddon, overall, checkBadgePack, checkIconPack, checkPosterPack, checkSubmission, checkPlaylist, checkGuide } from "../src/index.mjs";
 
 const placeholders = {
-  addon: "https://…/manifest.json", badges: "https://…/badges.json", icons: "https://…/icons.json",
+  addon: "https://…/manifest.json", badges: "https://…/badges.json", icons: "https://…/icons.json", posters: "https://…/posters.json",
   submission: "https://…/streamup-addon.json", playlist: "https://…/playlist.m3u", guide: "https://…/guide.xml",
 };
 const words = { works: "Works with sUP", unsure: "Not sure yet", no: "Not compatible" };
@@ -150,6 +151,7 @@ form.addEventListener("submit", async event => {
       if (!source) throw new Error("Paste a link or the file itself.");
       const from = text.value.trim() ? null : address;
       report = kind() === "badges" ? checkBadgePack(source, from) : kind() === "icons" ? checkIconPack(source, from)
+        : kind() === "posters" ? checkPosterPack(source, from)
         : kind() === "playlist" ? checkPlaylist(source) : kind() === "guide" ? checkGuide(source)
         : await checkSubmission(source, from);
       level = report.errors.length ? "no" : "works";

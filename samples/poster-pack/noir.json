@@ -1,0 +1,44 @@
+{
+  "format": "sup.posters",
+  "version": 1,
+  "id": "community.sup-sample.noir",
+  "name": "Noir (sample)",
+  "author": "The sUP authors",
+  "homepage": "https://github.com/streamup-one/sup-developer-kit/tree/main/samples/poster-pack",
+  "posters": [
+    {
+      "key": "portrait", "name": "Noir", "look": "portrait",
+      "style": "edge", "title": "hidden", "artwork": "original",
+      "fields": ["rating", "genre"], "ratings": ["tmdb"],
+      "frame": "hairline", "dimsWatched": true
+    },
+    {
+      "key": "editorial", "name": "Noir", "look": "editorial",
+      "style": "pills", "title": "logo", "artwork": "clean", "logoSize": "large",
+      "fields": ["rating", "releaseDate"], "ratings": ["tmdb"],
+      "frame": "hairline", "alignment": "centered"
+    },
+    {
+      "key": "square", "name": "Noir", "look": "square",
+      "style": "pills", "title": "logo", "artwork": "clean",
+      "fields": ["rating"], "ratings": ["tmdb"],
+      "frame": "hairline", "shade": "black", "alignment": "centered"
+    },
+    {
+      "key": "wide", "name": "Noir", "look": "appleWide",
+      "style": "infoBar", "title": "text", "titleFont": "serif", "titlePlacement": "onPoster",
+      "fields": ["rating", "genre", "releaseDate"], "ratings": ["tmdb", "imdb"],
+      "frame": "hairline", "alignment": "centered"
+    },
+    {
+      "key": "trailer", "name": "Noir", "look": "appleWideTrailer",
+      "showsBadge": false, "showsStatus": true
+    }
+  ],
+  "looks": {
+    "portrait": "portrait",
+    "editorial": "editorial",
+    "square": "square",
+    "appleWide": "wide"
+  }
+}

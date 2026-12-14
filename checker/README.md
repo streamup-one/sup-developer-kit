@@ -1,13 +1,14 @@
 # sup-check
 
-Reads an add-on, extension repository, badge pack, rating icon pack, add-on
-submission, playlist or guide the way sUP does, and tells you what works, what
+Reads an add-on, extension repository, badge pack, rating icon pack, poster
+pack, add-on submission, playlist or guide the way sUP does, and tells you what works, what
 doesn't and why.
 
 ```bash
 node bin/sup-check.mjs <add-on or extension link>
 node bin/sup-check.mjs badges <file or link>
 node bin/sup-check.mjs icons <file or link>
+node bin/sup-check.mjs posters <file or link>
 node bin/sup-check.mjs submission <file or link>
 node bin/sup-check.mjs playlist <file or link>
 node bin/sup-check.mjs guide <file or link>
