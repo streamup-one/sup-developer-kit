@@ -14,6 +14,17 @@ test("the sample skin pack works", () => {
   assert.equal(report.parts[0].headline, "Adding it puts on Marquee Cinema");
 });
 
+test("the default player sample is sUP's own look", async () => {
+  const text = await readFile(new URL("../../samples/skin-pack/default.json", import.meta.url), "utf8");
+  const report = checkSkinPack(text, "https://raw.githubusercontent.com/streamup-one/sup-developer-kit/main/samples/skin-pack/default.json");
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.warnings, []);
+  // The defaults, and no accent: it wears the viewer's.
+  assert.deepEqual(JSON.parse(text).skins, [
+    { key: "default", name: "Default Player", layout: "filmstrip", titleFont: "system", shade: "standard" },
+  ]);
+});
+
 test("an accent has to read on black", () => {
   assert.ok(contrastOnBlack("#E50914") < 4.5);
   assert.ok(contrastOnBlack("#F2B33D") > 11);

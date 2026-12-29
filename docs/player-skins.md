@@ -14,8 +14,9 @@ Viewers add a pack by its link (or by pasting the file) under Player Style,
 in Settings on Apple TV and Android TV, or on streamup.one → Player. Its skins
 join the three built-in ones there, and the viewer picks one like any other.
 Check yours with `sup-check skins <file or link>`. Schema:
-[skin-pack.schema.json](../schemas/skin-pack.schema.json). A complete example:
-[samples/skin-pack](../samples/skin-pack).
+[skin-pack.schema.json](../schemas/skin-pack.schema.json). Two complete
+examples: [sUP's default player](../samples/skin-pack/default.json), to start
+from, and [Marquee](../samples/skin-pack/marquee.json), a skin for each layout.
 
 ```json
 {

@@ -1,0 +1,17 @@
+{
+  "format": "sup.skins",
+  "version": 1,
+  "id": "community.sup-sample.default",
+  "name": "Default (sample)",
+  "author": "The sUP authors",
+  "homepage": "https://github.com/streamup-one/sup-developer-kit/tree/main/samples/skin-pack",
+  "skins": [
+    {
+      "key": "default",
+      "name": "Default Player",
+      "layout": "filmstrip",
+      "titleFont": "system",
+      "shade": "standard"
+    }
+  ]
+}
