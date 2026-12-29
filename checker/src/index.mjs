@@ -7,5 +7,4 @@ export { httpsURL, linkProblem, manifestURL } from "./links.mjs";
 export { checkBadgePack, checkIconPack, iconCode, imageLink, inlineImage, testablePattern, sampleNames } from "./packs.mjs";
 export { checkPosterPack, posterLooks, posterValues, posterFields, posterRatings } from "./posters.mjs";
 export { checkSkinPack, contrastOnBlack, skinLayouts, skinValues } from "./skins.mjs";
-export { checkSubmission, isManifest } from "./submission.mjs";
 export { checkPlaylist, checkGuide, xmltvTime } from "./livetv.mjs";

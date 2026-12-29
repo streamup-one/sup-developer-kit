@@ -18,8 +18,7 @@ sUP project. They are not part of this kit and are not licensed by it.
 - Naming your project, app, add-on or pack "sUP", or anything that reads as if
   sUP made it ("sUP Official Sources", "sUP+ Pack").
 - Using the gold S logo, the mascot or sUP's stickers as your icon or artwork.
-- Suggesting sUP endorses your work. Only add-ons the sUP team marks
-  **sUP Verified** in the add-on repository carry that mark.
+- Suggesting sUP made, checked or endorses your work.
 
 ## Forks and other apps
 

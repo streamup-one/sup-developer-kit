@@ -197,25 +197,6 @@ const schemas = {
       } } },
     },
   }),
-  "addon-submission": schema("addon-submission", "Add-on submission", "What a developer posts to an add-on repository (see addon-repository-bot). A bare manifest link works too.", {
-    type: "object", required: ["manifestURL"],
-    properties: {
-      id: { type: "string", maxLength: 120 },
-      manifestURL: { ...https, pattern: "^https://.+/manifest\\.json$" },
-      name: { type: "string", maxLength: 120 },
-      description: { type: "string", maxLength: 600 },
-      author: { type: ["string", "null"], maxLength: 120 },
-      tags: { type: "array", maxItems: 20, items: { type: "string", maxLength: 40 } },
-      iconURL: { oneOf: [https, { type: "null" }] },
-      sourceURL: { oneOf: [https, { type: "null" }] },
-      setup: { oneOf: [{ type: "null" }, { type: "object", properties: {
-        required: { type: "boolean", default: true },
-        kind: { enum: ["configuration", "debrid"] },
-        usesStreamUpDebrid: { type: "boolean", description: "The setup page takes the viewer's own debrid key, which sUP can fill in." },
-        configurationURL: https,
-      } }] },
-    },
-  }),
   "extension-repository": schema("extension-repository", "Extension repository", "A repository of JavaScript sources (the Nuvio repository format). sUP runs them on its servers, never on the device.", {
     type: "object", required: ["scrapers"],
     properties: {

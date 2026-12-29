@@ -1,26 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkSubmission } from "../src/submission.mjs";
 import { checkGuide, checkPlaylist, xmltvTime } from "../src/livetv.mjs";
-
-const manifest = { id: "org.example.films", version: "1.0.0", name: "Example Films", types: ["movie"], resources: ["stream"] };
-const fetchManifest = async () => ({ status: 200, text: async () => JSON.stringify(manifest) });
-
-test("a submission file", async () => {
-  const good = { manifestURL: "https://films.example.com/manifest.json", name: "Example Films", description: "Films.", tags: ["movies"], setup: null, iconURL: null, sourceURL: null };
-  const report = await checkSubmission(JSON.stringify(good), null, { fetch: fetchManifest });
-  assert.deepEqual(report.errors, []);
-  assert.equal(report.parts[0].headline, "Ready to post");
-
-  const bad = await checkSubmission(JSON.stringify({ ...good, manifestURL: "http://films.example.com/manifest.json", setup: { kind: "other" } }), null, { fetch: null });
-  assert.equal(bad.errors.length, 2);
-});
-
-test("a bare manifest needs its link", async () => {
-  const report = await checkSubmission(JSON.stringify(manifest), "https://films.example.com/manifest.json");
-  assert.deepEqual(report.errors, []);
-  assert.match(report.warnings[0], /bare manifest/);
-});
 
 test("playlists", () => {
   const playlist = [

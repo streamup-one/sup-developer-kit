@@ -15,6 +15,24 @@ Schemas: [manifest](../schemas/addon-manifest.schema.json) ·
 [subtitles](../schemas/addon-subtitles.schema.json).
 A complete working example: [samples/addon](../samples/addon).
 
+## Share it
+
+There's nothing to submit and no approval to wait for: your add-on's link is
+all a viewer needs.
+
+1. Host your add-on at a public https link.
+2. Check it: `node checker/bin/sup-check.mjs https://your-addon.example.com/manifest.json`
+3. Share the link anywhere you like.
+4. Viewers paste it on streamup.one, under **sUP One → Your add-ons**, and
+   press **Check it**. sUP tries it with a few well-known titles, and they
+   install it from there. It then works on all their devices.
+
+A live TV add-on goes under **sUP One → Live TV add-ons** instead.
+
+**Updates:** keep the same link and viewers have nothing to do. If the link
+has to change, keep the same `name`: adding the new link then replaces the old
+add-on instead of adding a second one.
+
 ## The link
 
 - `https://` only, with no port (`:7000`), no `user:password@`, no IP address

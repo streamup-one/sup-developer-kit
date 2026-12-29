@@ -10,7 +10,6 @@ that reads them the same way, and working samples.
 | [**schemas/**](schemas) | JSON Schemas for each file format, for your editor or your tests. |
 | [**checker/**](checker) | `sup-check`, which tells you whether something works with sUP and why not. A command line and a web page. |
 | [**samples/**](samples) | A working [add-on](samples/addon), [extension](samples/extension), [badge pack](samples/badge-pack), [poster pack](samples/poster-pack) and [skin pack](samples/skin-pack). |
-| [**addon-repository-bot/**](addon-repository-bot) | A Discord bot that turns posts in your server into an add-on repository. |
 
 ## Try it
 
@@ -28,6 +27,16 @@ Or serve the sample add-on and look at its answers:
 ```bash
 cd samples/addon && npm start
 ```
+
+## Share what you make
+
+There's nothing to submit and no approval to wait for. Host your add-on or
+pack at a public https link and share that link. Viewers add it themselves:
+
+- **Add-ons and extensions:** on [streamup.one](https://streamup.one), under
+  **sUP One → Your add-ons**. More in
+  [docs/addons.md](docs/addons.md#share-it).
+- **Packs:** each format's page in [docs/](docs) says where viewers add it.
 
 ## License
 
